@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 72-Hour Rule — Emberline Survival</title>
+  <meta name="description" content="A regular person's blueprint for the first 3 days of any disaster. 10 chapters, printable checklists. Instant PDF, $19.99 one-time.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The 72-Hour Rule">
+  <meta property="og:description" content="Everything you do in the first three days of an emergency — in the order you'll need it. Instant PDF, $19.99.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:        #0b1113;
+      --bg-deep:   #07090a;
+      --bg-panel:  #0e1618;
+      --card:      #121e1f;
+      --card-buy:  #101b1c;
+      --cream:     #f7efe2;
+      --cream-2:   #f3ece1;
+      --text:      #cdd6d2;
+      --text-2:    #e6ded3;
+      --text-3:    #b9c4c0;
+      --muted:     #8fa39f;
+      --muted-2:   #5f7069;
+      --orange:    #f0932b;
+      --amber:     #f6b25a;
+      --amber-hi:  #f8bd63;
+      --burnt:     #e07d16;
+      --ink:       #1a1005;
+      --line:      rgba(240,147,43,0.14);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      font-family: 'Barlow', system-ui, sans-serif;
+      color: var(--cream-2);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--bg);
+      color: var(--cream-2);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+    }
+
+    /* Film-grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    section, footer { position: relative; z-index: 2; }
+
+    /* ── Primary CTA button ── */
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      text-decoration: none;
+      padding: 19px 24px;
+      border-radius: 12px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 18px;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--amber-hi), var(--burnt));
+      box-shadow: 0 10px 30px rgba(224,125,22,0.4), inset 0 1px 0 rgba(255,255,255,0.35);
+      min-height: 44px;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .cta:hover  { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(224,125,22,0.5), inset 0 1px 0 rgba(255,255,255,0.35); }
+    .cta:active { transform: translateY(0); }
+
+    /* ── Kicker / eyebrow label ── */
+    .kicker {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    h2.display {
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 0.98;
+      color: var(--cream);
+    }
+
+    /* ── Hero ── */
+    .hero-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-deep);
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7,9,10,0) 62%, rgba(11,17,19,0.85) 90%, var(--bg) 100%);
+    }
+    .hero-cta-wrap { padding: 4px 24px 40px; margin-top: -8px; }
+    .trust-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .trust-row .dot { opacity: 0.4; }
+
+    /* ── Authority strip ── */
+    .authority {
+      padding: 30px 24px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #0e1618, var(--bg));
+    }
+    .authority p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      text-align: center;
+    }
+    .authority .brandmark {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .authority strong { color: var(--cream); }
+
+    /* ── What's inside ── */
+    .inside { padding: 52px 24px 40px; }
+    .inside h2 { margin: 0 0 8px; font-size: clamp(30px, 8.5vw, 42px); }
+    .inside .lede { margin: 0 0 28px; font-size: 15px; color: var(--muted); }
+
+    .chapter-list { display: flex; flex-direction: column; gap: 10px; }
+    .chapter {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid rgba(240,147,43,0.12);
+    }
+    .chapter .num {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 17px;
+      color: var(--amber);
+      background: rgba(240,147,43,0.10);
+      border: 1px solid rgba(240,147,43,0.22);
+    }
+    .chapter .title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--cream-2);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    .chapter .tag { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .checklist-box {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(240,147,43,0.14), rgba(42,74,82,0.18));
+      border: 1px solid rgba(240,147,43,0.28);
+    }
+    .checklist-box .emoji { flex: 0 0 auto; font-size: 26px; line-height: 1; }
+    .checklist-box .cl-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .checklist-box .cl-sub { font-size: 14px; color: var(--text); margin-top: 2px; }
+
+    /* ── Why this, why now ── */
+    .why { padding: 26px 24px 52px; }
+    .why-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      align-items: flex-end;
+      background:
+        radial-gradient(130% 90% at 20% 0%, rgba(240,147,43,0.16) 0%, rgba(240,147,43,0) 48%),
+        linear-gradient(160deg, #16262a 0%, #0e1a1d 55%, var(--bg) 100%);
+    }
+    .why-card .veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(11,17,19,0) 0%, rgba(11,17,19,0.55) 100%);
+    }
+    .why-card .inner { position: relative; z-index: 2; padding: 26px; }
+    .why-card .kicker { color: var(--amber); margin-bottom: 14px; }
+    .why-lines { display: flex; flex-direction: column; gap: 14px; }
+    .why-lines p {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--cream);
+    }
+
+    /* ── Buy ── */
+    .buy { padding: 8px 24px 52px; scroll-margin-top: 20px; }
+    .buy-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(240,147,43,0.30);
+      background: var(--card-buy);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .buy-card .stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--burnt), var(--amber-hi), #2a4a52);
+    }
+    .buy-card .body { padding: 26px 22px 28px; }
+    .buy-card .plan-name {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: 'Oswald', sans-serif;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 4px;
+    }
+    .price-row .amount { font-family: 'Anton', sans-serif; font-size: 64px; line-height: 1; color: var(--cream); }
+    .price-row .per { font-size: 15px; color: var(--muted); }
+    .buy-card .sub { font-size: 14px; color: var(--text); }
+    .features { display: flex; flex-direction: column; gap: 11px; margin: 24px 0; }
+    .features .feat {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      font-size: 15px;
+      color: var(--text-2);
+    }
+    .features .check { color: var(--amber); font-weight: 700; }
+    .secure-note { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+
+    /* "What you get" value row (guide + 2 free bonuses) */
+    .getlist-label {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin: 22px 0 12px;
+    }
+    .getlist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .get-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid rgba(240,147,43,0.12);
+    }
+    .get-item.bonus {
+      border-color: rgba(240,147,43,0.28);
+      background: linear-gradient(120deg, rgba(240,147,43,0.10), rgba(42,74,82,0.14));
+    }
+    .get-ico {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      line-height: 1;
+      background: rgba(240,147,43,0.10);
+      border: 1px solid rgba(240,147,43,0.22);
+    }
+    .get-body { min-width: 0; flex: 1; }
+    .get-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--cream-2);
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .get-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .bonus-tag {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 10px;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--amber-hi), var(--burnt));
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ── FAQ ── */
+    .faq { padding: 8px 24px 44px; }
+    .faq h2 { margin: 0 0 20px; font-size: clamp(28px, 7.5vw, 38px); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid rgba(240,147,43,0.12);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 17px 18px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--cream-2);
+    }
+    .faq-q .icon {
+      flex: 0 0 auto;
+      font-family: 'Anton', sans-serif;
+      font-size: 20px;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .faq-a {
+      padding: 0 18px 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-3);
+      display: none;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 44px 24px 40px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--bg), var(--bg-panel));
+      text-align: center;
+    }
+    footer h2 { margin: 0 0 18px; font-size: clamp(30px, 9vw, 44px); }
+    footer .secure-note { margin-top: 18px; line-height: 1.5; }
+    footer .legal {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted-2);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <main class="page">
+
+    <!-- ── HERO ── -->
+    <section>
+      <div class="hero-img">
+        <img src="assets/hero.webp" alt="The 72-Hour Rule — a firelit mountain wilderness cover. A regular person's blueprint for the first 3 days of any disaster. Emberline Survival.">
+        <div class="hero-fade"></div>
+      </div>
+      <div class="hero-cta-wrap">
+        <a class="cta" href="https://stan.store/battleplan/p/a-regular-persons-blueprint-for-the-first-3-days-" target="_blank" rel="noopener">Get The 72-Hour Rule — $19.99</a>
+        <div class="trust-row">
+          <span>Instant PDF</span>
+          <span class="dot">•</span>
+          <span>Read on any phone</span>
+          <span class="dot">•</span>
+          <span>$19.99 one-time</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── AUTHORITY STRIP ── -->
+    <section class="authority">
+      <p><span class="brandmark">FEMA and Ready.gov</span> tell every household to be self-sufficient for the first <strong>72 hours</strong> of an emergency. Almost no one actually is.</p>
+    </section>
+
+    <!-- ── WHAT'S INSIDE ── -->
+    <section class="inside">
+      <div class="kicker">What's Inside</div>
+      <h2 class="display">10 chapters. Zero fluff.</h2>
+      <p class="lede">Everything you do in the first three days — in the order you'll need it.</p>
+
+      <div class="chapter-list">
+        <div class="chapter"><div class="num">01</div><div><div class="title">Mindset</div><div class="tag">Stay calm, think clearly, act first</div></div></div>
+        <div class="chapter"><div class="num">02</div><div><div class="title">Water</div><div class="tag">Store, find, and purify safely</div></div></div>
+        <div class="chapter"><div class="num">03</div><div><div class="title">Power &amp; Light</div><div class="tag">When the grid goes dark</div></div></div>
+        <div class="chapter"><div class="num">04</div><div><div class="title">Food</div><div class="tag">No-cook meals that keep you going</div></div></div>
+        <div class="chapter"><div class="num">05</div><div><div class="title">Warmth &amp; Shelter-in-Place</div><div class="tag">Hold your ground and stay warm</div></div></div>
+        <div class="chapter"><div class="num">06</div><div><div class="title">The Bug-Out Bag</div><div class="tag">What goes in, what stays out</div></div></div>
+        <div class="chapter"><div class="num">07</div><div><div class="title">Bug-In vs Bug-Out</div><div class="tag">The decision that saves lives</div></div></div>
+        <div class="chapter"><div class="num">08</div><div><div class="title">Security &amp; Comms</div><div class="tag">Stay safe, stay informed</div></div></div>
+        <div class="chapter"><div class="num">09</div><div><div class="title">First Aid</div><div class="tag">Handle injuries when 911 is busy</div></div></div>
+        <div class="chapter"><div class="num">10</div><div><div class="title">The 30-Day Plan</div><div class="tag">From ready-in-3-days to ready-for-anything</div></div></div>
+      </div>
+
+      <div class="checklist-box">
+        <div class="emoji">🗒️</div>
+        <div>
+          <div class="cl-title">+ Printable checklists</div>
+          <div class="cl-sub">Print, pin them up, and check boxes as you go. Nothing forgotten under pressure.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY THIS, WHY NOW ── -->
+    <section class="why">
+      <div class="why-card">
+        <div class="veil"></div>
+        <div class="inner">
+          <div class="kicker">Why This, Why Now</div>
+          <div class="why-lines">
+            <p>The stores empty in hours — not days.</p>
+            <p>Help isn't coming for 72 hours. That's the official number.</p>
+            <p>You don't need a bunker. You need a plan for three days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BUY ── -->
+    <section class="buy" id="buy">
+      <div class="buy-card">
+        <div class="stripe"></div>
+        <div class="body">
+          <div style="text-align:center;">
+            <div class="plan-name">The Ebook + 2 Free Bonuses</div>
+            <div class="price-row">
+              <span class="amount">$19.99</span>
+              <span class="per">one-time</span>
+            </div>
+            <div class="sub"><strong style="color:var(--amber);">Includes 2 free bonus guides</strong> · Instant PDF, yours forever.</div>
+          </div>
+
+          <div class="getlist-label">What you get</div>
+          <div class="getlist">
+            <div class="get-item">
+              <div class="get-ico">📕</div>
+              <div class="get-body">
+                <div class="get-title">The 72-Hour Rule</div>
+                <div class="get-sub">The full 10-chapter guide</div>
+              </div>
+            </div>
+            <div class="get-item bonus">
+              <div class="get-ico">🗓️</div>
+              <div class="get-body">
+                <div class="get-title">Your 30-Day Prep Plan <span class="bonus-tag">Free bonus</span></div>
+                <div class="get-sub">The same system, broken into 30 daily actions</div>
+              </div>
+            </div>
+            <div class="get-item bonus">
+              <div class="get-ico">✅</div>
+              <div class="get-body">
+                <div class="get-title">The Prep Checklists <span class="bonus-tag">Free bonus</span></div>
+                <div class="get-sub">All four checklists as their own printable PDF</div>
+              </div>
+            </div>
+          </div>
+
+          <a class="cta" href="https://stan.store/battleplan/p/a-regular-persons-blueprint-for-the-first-3-days-" target="_blank" rel="noopener" data-checkout>Get The 72-Hour Rule — $19.99</a>
+          <div class="secure-note">🔒 Secure checkout · 30-day money-back guarantee</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="faq">
+      <h2 class="display">Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">What format is it?<span class="icon">–</span></button>
+          <div class="faq-a">A clean, mobile-friendly PDF. Read it on your phone, tablet, or computer — or print the whole thing. No app or account required.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">How fast is delivery?<span class="icon">+</span></button>
+          <div class="faq-a">Instant. The download link appears on screen the moment your payment clears, and a copy is emailed to you right away.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">What if it's not for me?<span class="icon">+</span></button>
+          <div class="faq-a">30-day, no-questions-asked money-back guarantee. If it doesn't make you more prepared, email us and we'll refund every cent.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do I need to buy gear first?<span class="icon">+</span></button>
+          <div class="faq-a">No. The book starts with what you already own and builds from there. Any gear worth buying is called out clearly, cheapest options first.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER / FINAL CTA ── -->
+    <footer>
+      <h2 class="display">Be ready before you need to be.</h2>
+      <a class="cta" href="https://stan.store/battleplan/p/a-regular-persons-blueprint-for-the-first-3-days-" target="_blank" rel="noopener">Get The 72-Hour Rule — $19.99</a>
+      <div class="secure-note">🔒 Instant download · No account needed</div>
+      <div class="legal">© <span id="year"></span> The 72-Hour Rule · Emberline Survival. Preparedness guidance for informational purposes.</div>
+    </footer>
+
+  </main>
+
+  <script>
+    // FAQ accordion — one open at a time (matches prototype's openFaq state).
+    document.querySelectorAll('.faq-item .faq-q').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.parentElement;
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function (el) {
+          el.classList.remove('open');
+          var b = el.querySelector('.faq-q');
+          b.setAttribute('aria-expanded', 'false');
+          el.querySelector('.icon').textContent = '+';
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          item.querySelector('.icon').textContent = '–';
+        }
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
